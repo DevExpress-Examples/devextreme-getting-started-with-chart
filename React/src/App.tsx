@@ -1,7 +1,7 @@
 import React from 'react';
 import './App.css';
 
-import 'devextreme/dist/css/dx.fluent.blue.light.css';
+import 'devextreme/dist/css/dx.fluent-next.blue.light.css';
 import {
   BackgroundColor,
   Chart,
