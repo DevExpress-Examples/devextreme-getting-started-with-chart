@@ -13,4 +13,11 @@ describe('AppComponent', () => {
     const app = fixture.componentInstance;
     expect(app).toBeTruthy();
   });
+
+  it('should render the DevExtreme chart', async () => {
+    HTMLCanvasElement.prototype.toDataURL = () => 'data:,';
+    const fixture = TestBed.createComponent(AppComponent);
+    await fixture.whenStable();
+    expect(fixture.nativeElement.querySelector('.dxc-chart')).not.toBeNull();
+  });
 });
