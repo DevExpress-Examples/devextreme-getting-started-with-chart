@@ -1,33 +1,33 @@
 <div class="default-style">
   <dx-chart [dataSource]="chartData" title="Target vs Actual Spending 2025">
-    <dxi-series
+    <dxi-chart-series
       type="bar"
       argumentField="month"
       valueField="targetSpend"
       name="Budget"
       color="#5996ff"
-    ></dxi-series>
-    <dxi-series
+    ></dxi-chart-series>
+    <dxi-chart-series
       type="spline"
       argumentField="month"
       valueField="actualSpend"
       name="Amount Spent"
       color="#cb4bfa"
-    ></dxi-series>
-    <dxi-value-axis>
-      <dxi-constant-line [value]="averageSpend">
-        <dxo-label text="Yearly Spend Average"></dxo-label>
-      </dxi-constant-line>
-    </dxi-value-axis>
-    <dxo-tooltip
+    ></dxi-chart-series>
+    <dxi-chart-value-axis>
+      <dxi-chart-constant-line [value]="averageSpend">
+        <dxo-chart-label text="Yearly Spend Average"></dxo-chart-label>
+      </dxi-chart-constant-line>
+    </dxi-chart-value-axis>
+    <dxo-chart-tooltip
       [enabled]="true"
       [customizeTooltip]="customizeTooltip"
-    ></dxo-tooltip>
-    <dxo-common-pane-settings>
-      <dxo-background-color
+    ></dxo-chart-tooltip>
+    <dxo-chart-common-pane-settings>
+      <dxo-chart-background-color
         base="#ffffff"
         [fillId]="chartGradient"
-      ></dxo-background-color>
-    </dxo-common-pane-settings>
+      ></dxo-chart-background-color>
+    </dxo-chart-common-pane-settings>
   </dx-chart>
 </div>

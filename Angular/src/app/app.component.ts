@@ -1,3 +1,4 @@
+import type { DxChartTypes } from 'devextreme-angular/ui/chart';
 import { Component } from '@angular/core';
 import { DxChartModule } from 'devextreme-angular';
 import { registerGradient } from 'devextreme-angular/common/charts';
@@ -35,7 +36,7 @@ export class AppComponent {
     }],
   });
 
-  // Type () => number (returned by calculateAverageSpend()) cannot be directly assigned to the value property of the dxi-constant-line selector.
+  // Type () => number (returned by calculateAverageSpend()) cannot be directly assigned to the value property of the dxi-chart-constant-line selector.
   averageSpend = this.calculateAverageSpend();
 
   calculateAverageSpend(): number {
@@ -44,15 +45,16 @@ export class AppComponent {
     return sum / this.chartData.length;
   }
 
-  customizeTooltip: (data: { value: number; seriesName: string }) => { text: string } = (data: { value: number; seriesName: string }) => {
+  customizeTooltip = (data: DxChartTypes.PointInfo): { text: string } => {
+    const value = 'value' in data ? Number(data.value) : 0;
     if (data.seriesName === 'Budget') {
-      return { text: formatNumber(data.value, 'currency') };
+      return { text: formatNumber(value, 'currency') };
     }
-    const isValueAboveAverage = data.value > this.averageSpend;
+    const isValueAboveAverage = value > this.averageSpend;
     if (isValueAboveAverage) {
-      return { text: `${formatNumber(data.value, 'currency')}\n${formatNumber(data.value - this.averageSpend, 'currency')} above average spending.` };
+      return { text: `${formatNumber(value, 'currency')}\n${formatNumber(value - this.averageSpend, 'currency')} above average spending.` };
     }
 
-    return { text: `${formatNumber(data.value, 'currency')}\n${formatNumber(this.averageSpend - data.value, 'currency')} below average spending.` };
+    return { text: `${formatNumber(value, 'currency')}\n${formatNumber(this.averageSpend - value, 'currency')} below average spending.` };
   };
 }
