@@ -46,6 +46,7 @@ export class AppComponent {
   }
 
   customizeTooltip = (data: DxChartTypes.PointInfo): { text: string } => {
+    // PointInfo is a union that includes range points without `value`; this chart has none
     const value = 'value' in data ? Number(data.value) : 0;
     if (data.seriesName === 'Budget') {
       return { text: formatNumber(value, 'currency') };

@@ -15,6 +15,7 @@ describe('AppComponent', () => {
   });
 
   it('should render the DevExtreme chart', async () => {
+    // jsdom has no canvas, and the chart's export format check fails without toDataURL
     HTMLCanvasElement.prototype.toDataURL = () => 'data:,';
     const fixture = TestBed.createComponent(AppComponent);
     await fixture.whenStable();

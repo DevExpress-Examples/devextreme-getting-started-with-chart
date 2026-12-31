@@ -39,6 +39,7 @@ function calculateAverageSpend(): number {
 const averageSpend = calculateAverageSpend();
 
 function customizeTooltip(data: { value?: string | number | Date; seriesName?: string }): { text: string } {
+  // `value` can be a string or a Date on other charts; this one has numbers only
   const numValue = typeof data.value === 'number' ? data.value : 0;
 
   if (data.seriesName === 'Budget') {
